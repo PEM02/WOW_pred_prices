@@ -1,0 +1,12 @@
+[project]
+name = "wow-ppp"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "lightgbm>=4.7.0",
+    "pandas>=3.1.2",
+    "pyarrow>=26.0.1",
+    "python-dotenv>=1.2.4",
+    "requests>=2.34.2",
+    "scikit-learn>=1.9.1",
+]

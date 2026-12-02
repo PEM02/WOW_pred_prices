@@ -1,0 +1,14 @@
+# Secretos y variables de entorno
+.env
+
+# Entornos virtuales y caché de Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Datos crudos y procesados (pesados para Git)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
