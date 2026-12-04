@@ -3,6 +3,7 @@ name = "wow-ppp"
 version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = [
+    "huggingface-hub>=2.5.0",
     "lightgbm>=4.7.0",
     "pandas>=3.1.2",
     "pyarrow>=26.0.1",

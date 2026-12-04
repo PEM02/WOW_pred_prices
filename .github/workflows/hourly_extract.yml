@@ -1,0 +1,40 @@
+name: Hourly WoW PvP Extract
+
+on:
+  schedule:
+    # Se ejecuta cada hora en el minuto 12 UTC (Blizzard actualiza aprox. al minuto 04)
+    - cron: "12 * * * *"
+  # Permite ejecutarlo manualmente con un botón en GitHub para probarlo
+  workflow_dispatch:
+
+jobs:
+  extract-and-sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    env:
+      BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
+      BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      HF_DATASET_REPO: ${{ secrets.HF_DATASET_REPO }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Pull state and daily Parquets from Hugging Face
+        run: uv run python -m src.sync_hf pull-today
+
+      - name: Run Blizzard API extraction
+        run: uv run python -m src.extract
+
+      - name: Push updated data to Hugging Face
+        run: uv run python -m src.sync_hf push-today
