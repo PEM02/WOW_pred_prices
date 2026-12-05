@@ -3,7 +3,7 @@ name: Hourly WoW PvP Extract
 on:
   schedule:
     # Se ejecuta cada hora en el minuto 12 UTC (Blizzard actualiza aprox. al minuto 04)
-    - cron: "12 * * * *"
+    - cron: "27 * * * *"
   # Permite ejecutarlo manualmente con un botón en GitHub para probarlo
   workflow_dispatch:
 
