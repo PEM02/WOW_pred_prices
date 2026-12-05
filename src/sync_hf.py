@@ -28,7 +28,7 @@ def pull_today() -> None:
     dates_to_check = [now_utc - timedelta(days=1), now_utc]
 
     targets: list[tuple[str, Path]] = [
-        ("raw/last_modified_state.json", config.DATA_DIR),
+        ("raw/last_modified_state.json", config.RAW_DATA_DIR.parent),
     ]
     for dt in dates_to_check:
         month_str = dt.strftime("%Y-%m")
